@@ -4,15 +4,16 @@ document.querySelectorAll(".action").forEach((button) => {
   });
 });
 
-// "Yopish" tugmasi: sahifani yopadi.
+// Chiqish tugmalari: sahifani yopishga urinadi.
 // Brauzerlar faqat skript ochgan oynani window.close() bilan yopishga ruxsat beradi,
 // shuning uchun yopilmasa, bo'sh sahifaga o'tkazamiz.
-const closeButton = document.querySelector(".action.secondary");
-if (closeButton) {
-  closeButton.addEventListener("click", () => {
-    window.close();
-    setTimeout(() => {
-      window.location.replace("about:blank");
-    }, 150);
+document
+  .querySelectorAll(".action.secondary, .action.primary")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      window.close();
+      setTimeout(() => {
+        window.location.replace("about:blank");
+      }, 150);
+    });
   });
-}
